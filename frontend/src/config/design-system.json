@@ -1,0 +1,552 @@
+{
+  "metadata": {
+    "name": "GramFunnels Design System",
+    "version": "1.0.0",
+    "description": "Complete design system configuration for the GramFunnels outreach platform",
+    "lastUpdated": "2025-11-07"
+  },
+  "colors": {
+    "primary": {
+      "blue": {
+        "main": "#0D47A1",
+        "hover": "#1976D2",
+        "usage": "Primary actions, active states, brand color"
+      }
+    },
+    "semantic": {
+      "success": {
+        "main": "#00C853",
+        "hover": "#00B050",
+        "usage": "Success messages, active indicators, positive states"
+      },
+      "error": {
+        "main": "#D32F2F",
+        "hover": "#B71C1C",
+        "usage": "Errors, delete actions, critical alerts"
+      },
+      "warning": {
+        "main": "#FFB300",
+        "usage": "Warnings, pending states, attention needed"
+      },
+      "pause": {
+        "main": "#FF9800",
+        "usage": "Paused campaigns, intermediate states"
+      },
+      "info": {
+        "main": "#1976D2",
+        "usage": "Informational messages, neutral highlights"
+      }
+    },
+    "accent": {
+      "purple": {
+        "main": "#9C27B0",
+        "usage": "Special features, meetings, premium content"
+      }
+    },
+    "neutral": {
+      "gray": {
+        "main": "#808080",
+        "usage": "Inactive states, disabled elements"
+      }
+    },
+    "background": {
+      "dark": {
+        "primary": "#121212",
+        "usage": "Main app background"
+      },
+      "darker": {
+        "primary": "#1A1A1A",
+        "usage": "Elevated surfaces, header backgrounds"
+      },
+      "surface": {
+        "primary": "#1E1E1E",
+        "usage": "Cards, panels, modal backgrounds"
+      }
+    },
+    "border": {
+      "dark": {
+        "primary": "#2A2A2A",
+        "usage": "Borders, dividers, separators"
+      }
+    },
+    "text": {
+      "primary": {
+        "main": "#F5F5F5",
+        "usage": "Primary text content, headings"
+      },
+      "secondary": {
+        "main": "#B0B0B0",
+        "usage": "Secondary text, labels, descriptions"
+      },
+      "muted": {
+        "main": "#808080",
+        "usage": "Muted text, placeholders, disabled text"
+      }
+    }
+  },
+  "typography": {
+    "fontFamily": {
+      "base": "system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
+      "mono": "ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace"
+    },
+    "fontSize": {
+      "xs": {
+        "size": "0.75rem",
+        "lineHeight": "1rem",
+        "usage": "Extra small text, captions, labels"
+      },
+      "sm": {
+        "size": "0.875rem",
+        "lineHeight": "1.25rem",
+        "usage": "Small text, secondary information"
+      },
+      "base": {
+        "size": "1rem",
+        "lineHeight": "1.5rem",
+        "usage": "Body text, default size"
+      },
+      "lg": {
+        "size": "1.125rem",
+        "lineHeight": "1.75rem",
+        "usage": "Large text, subheadings"
+      },
+      "xl": {
+        "size": "1.25rem",
+        "lineHeight": "1.75rem",
+        "usage": "Section headings, card titles"
+      },
+      "2xl": {
+        "size": "1.5rem",
+        "lineHeight": "2rem",
+        "usage": "Page headings"
+      },
+      "3xl": {
+        "size": "1.875rem",
+        "lineHeight": "2.25rem",
+        "usage": "Main headings, hero text"
+      }
+    },
+    "fontWeight": {
+      "normal": 400,
+      "medium": 500,
+      "semibold": 600,
+      "bold": 700
+    }
+  },
+  "spacing": {
+    "scale": {
+      "0": "0",
+      "1": "0.25rem",
+      "2": "0.5rem",
+      "3": "0.75rem",
+      "4": "1rem",
+      "5": "1.25rem",
+      "6": "1.5rem",
+      "8": "2rem",
+      "10": "2.5rem",
+      "12": "3rem",
+      "16": "4rem",
+      "20": "5rem",
+      "24": "6rem"
+    },
+    "usage": {
+      "component": {
+        "padding": {
+          "xs": "0.5rem",
+          "sm": "0.75rem",
+          "md": "1rem",
+          "lg": "1.5rem",
+          "xl": "2rem"
+        },
+        "gap": {
+          "xs": "0.25rem",
+          "sm": "0.5rem",
+          "md": "1rem",
+          "lg": "1.5rem",
+          "xl": "2rem"
+        }
+      },
+      "layout": {
+        "sidebarWidth": "18rem",
+        "headerHeight": "4rem",
+        "contentPadding": "1.5rem"
+      }
+    }
+  },
+  "borderRadius": {
+    "none": "0",
+    "sm": "0.125rem",
+    "base": "0.25rem",
+    "md": "0.375rem",
+    "lg": "0.5rem",
+    "xl": "0.75rem",
+    "2xl": "1rem",
+    "full": "9999px"
+  },
+  "transitions": {
+    "duration": {
+      "fast": "150ms",
+      "normal": "200ms",
+      "slow": "300ms"
+    },
+    "timing": {
+      "ease": "cubic-bezier(0.4, 0, 0.2, 1)",
+      "easeIn": "cubic-bezier(0.4, 0, 1, 1)",
+      "easeOut": "cubic-bezier(0, 0, 0.2, 1)",
+      "easeInOut": "cubic-bezier(0.4, 0, 0.2, 1)"
+    }
+  },
+  "shadows": {
+    "sm": "0 1px 2px 0 rgba(0, 0, 0, 0.3)",
+    "md": "0 4px 6px -1px rgba(0, 0, 0, 0.4)",
+    "lg": "0 10px 15px -3px rgba(0, 0, 0, 0.4)",
+    "xl": "0 20px 25px -5px rgba(0, 0, 0, 0.4)",
+    "2xl": "0 25px 50px -12px rgba(0, 0, 0, 0.5)"
+  },
+  "components": {
+    "button": {
+      "variants": {
+        "primary": {
+          "background": "#0D47A1",
+          "backgroundHover": "#1976D2",
+          "text": "#FFFFFF",
+          "padding": "0.5rem 1rem",
+          "borderRadius": "0.5rem",
+          "fontSize": "0.875rem",
+          "fontWeight": 500,
+          "transition": "all 150ms ease"
+        },
+        "success": {
+          "background": "#00C853",
+          "backgroundHover": "#00B050",
+          "text": "#FFFFFF",
+          "padding": "0.5rem 1rem",
+          "borderRadius": "0.5rem",
+          "fontSize": "0.875rem",
+          "fontWeight": 500,
+          "transition": "all 150ms ease"
+        },
+        "danger": {
+          "background": "#D32F2F",
+          "backgroundHover": "#B71C1C",
+          "text": "#FFFFFF",
+          "padding": "0.5rem 1rem",
+          "borderRadius": "0.5rem",
+          "fontSize": "0.875rem",
+          "fontWeight": 500,
+          "transition": "all 150ms ease"
+        },
+        "ghost": {
+          "background": "transparent",
+          "backgroundHover": "#2A2A2A",
+          "text": "#B0B0B0",
+          "textHover": "#F5F5F5",
+          "padding": "0.5rem 1rem",
+          "borderRadius": "0.5rem",
+          "fontSize": "0.875rem",
+          "fontWeight": 500,
+          "transition": "all 150ms ease"
+        },
+        "icon": {
+          "padding": "0.5rem",
+          "borderRadius": "0.5rem",
+          "backgroundHover": "#2A2A2A",
+          "transition": "all 150ms ease"
+        }
+      }
+    },
+    "input": {
+      "base": {
+        "background": "#1E1E1E",
+        "border": "#2A2A2A",
+        "borderFocus": "#0D47A1",
+        "text": "#F5F5F5",
+        "placeholder": "#808080",
+        "padding": "0.5rem 1rem",
+        "borderRadius": "0.5rem",
+        "fontSize": "0.875rem",
+        "transition": "all 150ms ease"
+      },
+      "withIcon": {
+        "paddingLeft": "2.5rem"
+      }
+    },
+    "select": {
+      "base": {
+        "background": "#1E1E1E",
+        "border": "#2A2A2A",
+        "borderFocus": "#0D47A1",
+        "text": "#F5F5F5",
+        "padding": "0.5rem 1rem",
+        "borderRadius": "0.5rem",
+        "fontSize": "0.875rem",
+        "transition": "all 150ms ease"
+      }
+    },
+    "badge": {
+      "statusColors": {
+        "Active": {
+          "background": "#00C853",
+          "text": "#FFFFFF"
+        },
+        "Running": {
+          "background": "#00C853",
+          "text": "#FFFFFF"
+        },
+        "Draft": {
+          "background": "#808080",
+          "text": "#FFFFFF"
+        },
+        "Completed": {
+          "background": "#0D47A1",
+          "text": "#FFFFFF"
+        },
+        "Paused": {
+          "background": "#FF9800",
+          "text": "#FFFFFF"
+        },
+        "Stopped": {
+          "background": "#D32F2F",
+          "text": "#FFFFFF"
+        },
+        "Queued": {
+          "background": "#FFB300",
+          "text": "#FFFFFF"
+        },
+        "Inactive": {
+          "background": "#808080",
+          "text": "#FFFFFF"
+        },
+        "Responded": {
+          "background": "#00C853",
+          "text": "#FFFFFF"
+        },
+        "Sent": {
+          "background": "#1976D2",
+          "text": "#FFFFFF"
+        },
+        "Opened": {
+          "background": "#FFB300",
+          "text": "#000000"
+        }
+      },
+      "base": {
+        "padding": "0.25rem 0.5rem",
+        "borderRadius": "0.375rem",
+        "fontSize": "0.75rem",
+        "fontWeight": 500
+      }
+    },
+    "card": {
+      "base": {
+        "background": "#121212",
+        "border": "#2A2A2A",
+        "borderHover": "#0D47A1",
+        "borderRadius": "0.75rem",
+        "padding": "1.5rem",
+        "transition": "all 150ms ease"
+      },
+      "stat": {
+        "background": "#121212",
+        "border": "#2A2A2A",
+        "borderRadius": "0.75rem",
+        "padding": "1rem"
+      },
+      "surface": {
+        "background": "#1E1E1E",
+        "border": "#2A2A2A",
+        "borderRadius": "0.75rem",
+        "padding": "1.5rem"
+      }
+    },
+    "navigation": {
+      "sidebar": {
+        "width": "18rem",
+        "background": "#121212",
+        "padding": "1.5rem 1rem"
+      },
+      "sidebarItem": {
+        "padding": "0.5rem 0.75rem",
+        "borderRadius": "0.5rem",
+        "fontSize": "0.875rem",
+        "fontWeight": 500,
+        "active": {
+          "background": "#0D47A1",
+          "text": "#F5F5F5"
+        },
+        "inactive": {
+          "background": "transparent",
+          "text": "#808080",
+          "hover": {
+            "background": "#2A2A2A",
+            "text": "#F5F5F5"
+          }
+        }
+      },
+      "tabs": {
+        "container": {
+          "background": "#121212",
+          "border": "#2A2A2A",
+          "borderRadius": "0.5rem",
+          "padding": "0.25rem"
+        },
+        "tab": {
+          "padding": "0.5rem 1rem",
+          "borderRadius": "0.375rem",
+          "fontSize": "0.875rem",
+          "fontWeight": 500,
+          "active": {
+            "background": "#0D47A1",
+            "text": "#FFFFFF"
+          },
+          "inactive": {
+            "background": "transparent",
+            "text": "#808080",
+            "hover": {
+              "background": "#2A2A2A",
+              "text": "#F5F5F5"
+            }
+          }
+        }
+      }
+    },
+    "modal": {
+      "overlay": {
+        "background": "rgba(0, 0, 0, 0.5)"
+      },
+      "container": {
+        "background": "#1E1E1E",
+        "border": "#2A2A2A",
+        "borderRadius": "1rem",
+        "padding": "1.5rem",
+        "maxWidth": "48rem"
+      }
+    },
+    "table": {
+      "header": {
+        "background": "#1A1A1A",
+        "border": "#2A2A2A",
+        "text": "#B0B0B0",
+        "fontSize": "0.875rem",
+        "fontWeight": 500,
+        "padding": "1rem 1.5rem"
+      },
+      "row": {
+        "background": "transparent",
+        "backgroundHover": "#1A1A1A",
+        "border": "#2A2A2A",
+        "padding": "0.75rem 1.5rem",
+        "transition": "all 150ms ease"
+      }
+    }
+  },
+  "layout": {
+    "breakpoints": {
+      "sm": "640px",
+      "md": "768px",
+      "lg": "1024px",
+      "xl": "1280px",
+      "2xl": "1536px"
+    },
+    "container": {
+      "maxWidth": {
+        "sm": "640px",
+        "md": "768px",
+        "lg": "1024px",
+        "xl": "1280px",
+        "2xl": "1536px"
+      }
+    },
+    "sidebar": {
+      "desktop": {
+        "width": "18rem",
+        "display": "flex"
+      },
+      "mobile": {
+        "display": "hidden",
+        "overlay": true
+      }
+    }
+  },
+  "animations": {
+    "spin": {
+      "animation": "spin 1s linear infinite"
+    },
+    "pulse": {
+      "animation": "pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite"
+    },
+    "fadeIn": {
+      "animation": "fadeIn 150ms ease-in"
+    },
+    "slideIn": {
+      "animation": "slideIn 300ms ease-out"
+    }
+  },
+  "icons": {
+    "sizes": {
+      "xs": "0.75rem",
+      "sm": "1rem",
+      "md": "1.25rem",
+      "lg": "1.5rem",
+      "xl": "2rem"
+    },
+    "usage": {
+      "button": "1rem",
+      "nav": "1rem",
+      "stat": "1.25rem",
+      "hero": "4rem"
+    }
+  },
+  "designPrinciples": {
+    "consistency": "Use consistent spacing, colors, and typography throughout the application",
+    "contrast": "Ensure sufficient contrast between text and backgrounds (dark theme optimized)",
+    "feedback": "Provide clear visual feedback for all interactive elements (hover, focus, active states)",
+    "hierarchy": "Use typography, color, and spacing to establish clear visual hierarchy",
+    "accessibility": "Maintain WCAG AA standards for color contrast and interactive element sizes",
+    "responsiveness": "Design mobile-first with progressive enhancement for larger screens",
+    "performance": "Use CSS transitions and animations sparingly, optimize for smooth 60fps",
+    "scalability": "Build reusable components that can be easily extended and customized"
+  },
+  "bestPractices": {
+    "buttons": [
+      "Use primary buttons for main actions, ghost buttons for secondary actions",
+      "Always provide hover and focus states",
+      "Disable buttons during loading states and show loading indicator",
+      "Include icons for visual clarity when appropriate"
+    ],
+    "cards": [
+      "Use consistent padding (1.5rem) for card content",
+      "Add hover states with border color change for interactive cards",
+      "Group related information logically within cards",
+      "Use subtle borders instead of heavy shadows for dark theme"
+    ],
+    "forms": [
+      "Show focus state with primary blue border",
+      "Use placeholder text sparingly, prefer labels",
+      "Provide clear validation feedback",
+      "Group related fields logically"
+    ],
+    "navigation": [
+      "Show active state clearly with background color change",
+      "Include badges for counts on navigation items",
+      "Use consistent iconography across navigation",
+      "Ensure mobile navigation is accessible and intuitive"
+    ],
+    "loading": [
+      "Use skeleton screens for initial page loads",
+      "Show spinner icons for button actions",
+      "Maintain layout stability during loading states",
+      "Provide loading feedback for operations longer than 300ms"
+    ]
+  },
+  "cssClasses": {
+    "common": {
+      "card": "bg-[#121212] rounded-xl border border-[#2A2A2A] p-6 hover:border-[#0D47A1] transition-colors duration-150",
+      "button-primary": "bg-[#0D47A1] hover:bg-[#1976D2] text-white px-4 py-2 rounded-lg text-sm font-medium transition-colors duration-150",
+      "button-ghost": "text-[#B0B0B0] hover:text-[#F5F5F5] hover:bg-[#2A2A2A] px-4 py-2 rounded-lg text-sm font-medium transition-colors duration-150",
+      "input": "bg-[#1E1E1E] border border-[#2A2A2A] rounded-lg px-4 py-2 text-[#F5F5F5] text-sm placeholder-[#808080] focus:outline-none focus:border-[#0D47A1] transition-colors duration-150",
+      "nav-item-active": "flex items-center space-x-3 px-3 py-2 rounded-lg text-[#F5F5F5] bg-[#0D47A1]",
+      "nav-item-inactive": "flex items-center space-x-3 px-3 py-2 rounded-lg text-[#808080] hover:bg-[#2A2A2A] hover:text-[#F5F5F5] transition-colors cursor-pointer"
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "version": 2,
+  "rewrites": [
+    {
+      "source": "/blog/_next/(.*)",
+      "destination": "/blogapp/_next/$1"
+    },
+    {
+      "source": "/blog/(.*)",
+      "destination": "/blogapp/$1"
+    },
+    {
+      "source": "/blog",
+      "destination": "/blogapp/"
+    },
+    {
+      "source": "/((?!blog|api|_next|static|assets).*)",
+      "destination": "/index.html"
+    }
+  ],
+  "crons": [
+    {
+      "path": "/api/internal/generate-task-instances",
+      "schedule": "0 0 * * *"
+    }
+  ]
+}
+
+

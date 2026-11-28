@@ -1,0 +1,45 @@
+# Dependencies
+node_modules/
+
+# Environment files (keep the examples)
+.env
+.env.*
+!.env.example
+
+# Build output
+dist/
+build/
+.next/
+out/
+*.tsbuildinfo
+next-env.d.ts
+backend/mcp-server/dist/
+# Generated from backend/mcp-server (npm run bundle)
+frontend/public/mcp-server.js
+
+# Runtime data
+logs/
+*.log
+sessions/
+shared-sessions/
+screenshots/
+debug-screenshots/
+*.pid
+
+# Credentials / signing material
+*.pem
+*.key
+*.p12
+service-account*.json
+gramfunnels-*.json
+
+# Deploy tooling
+.vercel/
+
+# OS / editor junk
+.DS_Store
+.idea/
+.vscode/
+.claude/
+.context/
+.conductor/

@@ -1,0 +1,120 @@
+-- ============================================================================
+-- Simplify Internal Tasks - Remove Instance Complexity
+-- ============================================================================
+-- This migration simplifies the task system to match actual usage:
+-- - All tasks stay in one list
+-- - Recurring tasks don't create instances - they just track daily completions
+-- - One-time tasks are archived when completed
+-- ============================================================================
+
+-- Drop the instances table (we don't need it!)
+DROP TABLE IF EXISTS internal_task_instances CASCADE;
+
+-- Update internal_tasks table - remove instance tracking fields
+ALTER TABLE internal_tasks
+DROP COLUMN IF EXISTS last_instance_date,
+DROP COLUMN IF EXISTS next_instance_date;
+
+-- Update internal_task_completions to include notes and skip reason
+ALTER TABLE internal_task_completions
+ADD COLUMN IF NOT EXISTS notes TEXT,
+ADD COLUMN IF NOT EXISTS was_skipped BOOLEAN DEFAULT false,
+ADD COLUMN IF NOT EXISTS skip_reason TEXT;
+
+-- Add index for checking today's completions
+-- Note: We index the timestamp directly and use date range queries in code
+CREATE INDEX IF NOT EXISTS idx_internal_task_completions_user_completed
+ON internal_task_completions(user_id, completed_at);
+
+-- Update the completion trigger to only archive one-time tasks
+DROP TRIGGER IF EXISTS trigger_archive_completed_task ON internal_tasks;
+DROP FUNCTION IF EXISTS archive_completed_task();
+
+CREATE OR REPLACE FUNCTION archive_completed_task()
+RETURNS TRIGGER AS $$
+BEGIN
+    -- Only archive one-time tasks when marked complete
+    -- Recurring tasks stay in the list and never get archived
+    IF NEW.status = 'completed' AND OLD.status != 'completed' AND NEW.is_recurring = false THEN
+        INSERT INTO internal_task_completions (
+            user_id,
+            original_task_id,
+            task_type,
+            title,
+            notes,
+            subtasks,
+            completed_at,
+            scheduled_date,
+            metadata
+        )
+        SELECT
+            NEW.user_id,
+            NEW.id,
+            'one_time',
+            NEW.title,
+            NEW.notes,
+            COALESCE(
+                (
+                    SELECT jsonb_agg(
+                        jsonb_build_object(
+                            'id', s.id,
+                            'title', s.title,
+                            'notes', s.notes,
+                            'status', s.status,
+                            'completed_at', s.completed_at
+                        ) ORDER BY s.display_order
+                    )
+                    FROM internal_task_subtasks s
+                    WHERE s.task_id = NEW.id
+                ),
+                '[]'::jsonb
+            ),
+            NOW(),
+            NULL,
+            jsonb_build_object(
+                'ai_parsed', NEW.ai_parsed,
+                'ai_confidence_score', NEW.ai_confidence_score,
+                'priority', NEW.priority
+            );
+    END IF;
+    RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+
+CREATE TRIGGER trigger_archive_completed_task
+AFTER UPDATE ON internal_tasks
+FOR EACH ROW
+EXECUTE FUNCTION archive_completed_task();
+
+-- Drop the old instance completion trigger (no longer needed)
+DROP TRIGGER IF EXISTS trigger_archive_completed_instance ON internal_task_instances;
+DROP FUNCTION IF EXISTS archive_completed_instance();
+
+-- Add helper function to check if task was completed today
+CREATE OR REPLACE FUNCTION is_task_completed_today(task_id_param UUID, user_id_param UUID)
+RETURNS BOOLEAN AS $$
+DECLARE
+    completion_exists BOOLEAN;
+BEGIN
+    SELECT EXISTS (
+        SELECT 1
+        FROM internal_task_completions
+        WHERE original_task_id = task_id_param
+        AND user_id = user_id_param
+        AND DATE(completed_at) = CURRENT_DATE
+    ) INTO completion_exists;
+
+    RETURN completion_exists;
+END;
+$$ LANGUAGE plpgsql;
+
+-- Update comments
+COMMENT ON TABLE internal_tasks IS 'All tasks (both one-time and recurring) - recurring tasks stay here forever';
+COMMENT ON TABLE internal_task_completions IS 'Daily completion records - tracks when tasks were done/skipped with notes';
+COMMENT ON COLUMN internal_task_completions.notes IS 'Optional notes about why task was completed or skipped';
+COMMENT ON COLUMN internal_task_completions.was_skipped IS 'True if task was explicitly skipped rather than completed';
+COMMENT ON COLUMN internal_task_completions.skip_reason IS 'Reason provided when task was skipped';
+
+-- ============================================================================
+-- End of Migration
+-- ============================================================================
